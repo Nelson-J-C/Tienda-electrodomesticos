@@ -1,0 +1,16 @@
+// Toggle show/hide password
+document.querySelectorAll(".electro-pedit-toggle-pw").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        const targetId = this.dataset.target;
+        const input = document.getElementById(targetId);
+        const icon = this.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    });
+});

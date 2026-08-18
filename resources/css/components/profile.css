@@ -1,0 +1,346 @@
+/* =========================================================
+   PROFILE — LAYOUT
+   ========================================================= */
+
+.electro-profile-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* =========================================================
+   PROFILE — AVATAR CARD (columna izquierda)
+   ========================================================= */
+
+.electro-profile-avatar-card {
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: electro-profile-fade-in 0.4s ease;
+}
+
+.electro-profile-avatar-card__header {
+    padding: 2rem 1.5rem 1.75rem;
+    background: linear-gradient(135deg, #0f172a 0%, #0b2a4a 55%, #0a4b7a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.electro-profile-avatar-card__header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    pointer-events: none;
+}
+
+.electro-profile-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        var(--color-brand-secondary) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.electro-profile-avatar__name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.electro-profile-avatar__username {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.electro-profile-avatar-card__body {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Badge de rol */
+.electro-profile-role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.electro-profile-role-badge--system {
+    background: rgba(0, 102, 255, 0.12);
+    color: var(--color-brand-primary);
+    border: 1px solid rgba(0, 102, 255, 0.2);
+}
+
+.electro-profile-role-badge--admin {
+    background: rgba(0, 184, 217, 0.12);
+    color: var(--color-brand-secondary);
+    border: 1px solid rgba(0, 184, 217, 0.2);
+}
+
+.electro-profile-role-badge--seller {
+    background: rgba(156, 10, 201, 0.1);
+    color: #c489db;
+    border: 1px solid rgba(156, 10, 201, 0.25);
+}
+
+/* Badge de estado */
+.electro-profile-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+.electro-profile-status__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff00;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+    animation: electro-profile-pulse 2s infinite;
+}
+
+.electro-profile-status__dot--inactive {
+    background: var(--color-error);
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    animation: none;
+}
+
+@keyframes electro-profile-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* =========================================================
+   PROFILE — DATA CARD (columna derecha)
+   ========================================================= */
+
+.electro-profile-data-card {
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: electro-profile-fade-in 0.4s ease 0.05s both;
+}
+
+.electro-profile-data-card__header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--color-border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.electro-profile-data-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.electro-profile-data-card__title i {
+    color: var(--color-brand-primary);
+    font-size: 1.1rem;
+}
+
+.electro-profile-data-card__body {
+    padding: 1.75rem;
+}
+
+/* =========================================================
+   PROFILE — FORM FIELDS (solo lectura)
+   ========================================================= */
+
+.electro-profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.electro-profile-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.electro-profile-form__field--full {
+    grid-column: 1 / -1;
+}
+
+.electro-profile-form__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+}
+
+.electro-profile-form__value {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-background-tertiary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    font-size: 0.93rem;
+    color: var(--color-text-primary);
+    min-height: 48px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.electro-profile-form__value i {
+    color: var(--color-text-tertiary);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   PROFILE — EDIT BUTTON
+   ========================================================= */
+
+.electro-profile-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.25rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        #0052cc 100%
+    );
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.electro-profile-edit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 102, 255, 0.28);
+    filter: brightness(1.05);
+    color: #ffffff;
+}
+
+.electro-profile-edit-btn:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+@keyframes electro-profile-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET (≤1023px)
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .electro-profile-grid {
+        grid-template-columns: 240px 1fr;
+        gap: 1.25rem;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤767px)
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .electro-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .electro-profile-form {
+        grid-template-columns: 100%;
+    }
+
+    .electro-profile-form__field--full {
+        grid-column: 1;
+    }
+
+    .electro-profile-data-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .electro-profile-edit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .electro-profile-data-card__body {
+        padding: 1.25rem;
+    }
+}

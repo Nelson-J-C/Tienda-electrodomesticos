@@ -1,0 +1,65 @@
+/* =========================
+   THEME SWITCHER
+   ========================= */
+
+.electro-theme-switcher {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+    z-index: 100;
+}
+
+.electro-theme-switcher:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(148, 163, 184, 0.35);
+}
+
+.electro-theme-switcher__icon {
+    position: absolute;
+    font-size: 1.1rem;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.electro-theme-switcher__icon--dark {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+[data-theme="dark"] .electro-theme-switcher__icon--light {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+[data-theme="dark"] .electro-theme-switcher__icon--dark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 640px) {
+    .electro-theme-switcher {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}

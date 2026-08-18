@@ -1,0 +1,54 @@
+/* =========================
+   LAYOUT
+   ========================= */
+
+.electro-auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.electro-theme-switcher-container {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 100%;
+    height: 3rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 640px) {
+    .electro-auth-layout {
+        padding: 1rem;
+    }
+
+    .electro-auth-card__header,
+    .electro-auth-card__body {
+        padding: 1.5rem;
+    }
+
+    .electro-auth-card__logo {
+        width: 84px;
+        height: 84px;
+    }
+
+    .electro-auth-card__title {
+        font-size: 1.5rem;
+    }
+
+    .electro-auth-form__options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .electro-theme-switcher-container {
+        position: absolute;
+    }
+}

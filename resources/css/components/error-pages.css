@@ -1,0 +1,68 @@
+.electro-error-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 3rem;
+    text-align: center;
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(14px);
+}
+
+.electro-error-card__icon {
+    font-size: 4rem;
+    color: var(--color-brand-primary);
+    margin-bottom: 1.5rem;
+}
+
+.electro-error-card__status {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--color-brand-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.electro-error-card__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.electro-error-card__description {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+    margin: 0 auto 2rem;
+}
+
+.electro-error-card__actions {
+    display: flex;
+    justify-content: center;
+}
+
+.electro-primary-button--inline {
+    width: auto;
+    min-width: 220px;
+    padding-inline: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .electro-error-layout {
+        padding: 1rem;
+    }
+
+    .electro-error-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .electro-error-card__icon {
+        font-size: 3.25rem;
+    }
+}

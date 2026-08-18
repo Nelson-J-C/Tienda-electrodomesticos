@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/*  Propios */
+@import "./base/tokens.css";
+@import "./base/reset.css";
+@import "./base/typography.css";
+
+@import "./components/buttons.css";
+@import "./components/forms.css";
+@import "./components/cards.css";
+@import "./components/app-cards.css";
+@import "./components/app-sidebar.css";
+@import "./components/theme-switcher.css";
+
+@import "./components/table-categories.css";
+@import "./components/profile.css";
+@import "./components/profile-edit.css";
+
+@import "./components/users-list.css";
+
+@import "./layouts/app-layout.css";

@@ -1,0 +1,85 @@
+/* =========================
+   CARDS
+   ========================= */
+
+.electro-auth-card {
+    width: 100%;
+    max-width: var(--auth-card-width);
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    animation: electro-auth-fade-in 0.45s ease;
+}
+
+@keyframes electro-auth-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.electro-auth-card__header {
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #0f172a 0%, #0b2a4a 55%, #0a4b7a 100%);
+    position: relative;
+}
+
+.electro-auth-card__header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 100%
+    );
+}
+
+.electro-auth-card__logo {
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    text-align: center;
+    z-index: 1;
+}
+
+.electro-auth-card__title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+}
+
+.electro-auth-card__subtitle {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   BODY
+   ========================= */
+
+.electro-auth-card__body {
+    padding: 2rem;
+}

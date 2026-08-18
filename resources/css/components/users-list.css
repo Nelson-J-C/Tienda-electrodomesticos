@@ -1,0 +1,451 @@
+/* =========================================================
+   USERS LIST — HEADER (título + búsqueda + conteo)
+   ========================================================= */
+
+.electro-users-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.electro-users-header__left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.electro-users-header__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.electro-users-header__title i {
+    color: var(--color-brand-primary);
+    font-size: 1.15rem;
+}
+
+.electro-users-header__count {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--color-brand-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(0, 102, 255, 0.18);
+}
+
+.electro-users-btn--add {
+    background: rgba(0, 102, 255, 0.664);
+    color: var(--color-text-primary);
+    min-width: 130px !important;
+}
+
+.electro-users-btn--add:hover {
+    background: var(--color-brand-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+}
+/* =========================================================
+   USERS LIST — CARD CONTENEDOR
+   ========================================================= */
+
+.electro-users-card {
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: electro-users-fade-in 0.4s ease;
+}
+
+@keyframes electro-users-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   USERS LIST — TABLE WRAPPER
+   ========================================================= */
+
+.electro-users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =========================================================
+   USERS LIST — TABLE
+   ========================================================= */
+
+.electro-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+}
+
+.electro-users-table__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.electro-users-table__th {
+    padding: 0.875rem 1.125rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    background: var(--color-background-tertiary);
+    border-bottom: 2px solid var(--color-border-primary);
+    white-space: nowrap;
+}
+
+.electro-users-table__th:first-child {
+    border-radius: 0;
+}
+
+.electro-users-table__td {
+    padding: 0.95rem 1.125rem;
+    border-bottom: 1px solid var(--color-border-primary);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+}
+
+.electro-users-table__row:last-child .electro-users-table__td {
+    border-bottom: none;
+}
+
+.electro-users-table__row {
+    transition: background 0.15s ease;
+}
+
+.electro-users-table__row:hover .electro-users-table__td {
+    background: var(--color-background-tertiary);
+}
+
+/* =========================================================
+   USERS LIST — AVATAR CELL
+   ========================================================= */
+
+.electro-users-table__avatar-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.electro-users-table__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        var(--color-brand-secondary) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+    letter-spacing: -0.01em;
+}
+
+.electro-users-table__user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.electro-users-table__user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+}
+
+.electro-users-table__user-handle {
+    font-size: 0.75rem;
+    color: var(--color-text-tertiary);
+}
+
+/* =========================================================
+   USERS LIST — BADGE DE ROL
+   ========================================================= */
+
+.electro-users-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.electro-users-role-badge--system {
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--color-brand-primary);
+    border: 1px solid rgba(0, 102, 255, 0.2);
+    user-select: none;
+}
+
+.electro-users-role-badge--admin {
+    background: rgba(0, 184, 217, 0.1);
+    color: var(--color-brand-secondary);
+    border: 1px solid rgba(0, 184, 217, 0.2);
+    user-select: none;
+}
+
+.electro-users-role-badge--seller {
+    background: rgba(156, 10, 201, 0.1);
+    color: #c489db;
+    border: 1px solid rgba(156, 10, 201, 0.25);
+    user-select: none;
+}
+
+/* =========================================================
+   USERS LIST — BADGE DE ESTADO
+   ========================================================= */
+
+.electro-users-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.electro-users-status-badge--active {
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--color-success);
+    border: 1px solid rgba(22, 163, 74, 0.2);
+    user-select: none;
+}
+
+.electro-users-status-badge--inactive {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-error);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    user-select: none;
+}
+
+.electro-users-status-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.electro-users-status-badge--active .electro-users-status-badge__dot {
+    animation: electro-users-dot-pulse 2s infinite;
+}
+
+@keyframes electro-users-dot-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* =========================================================
+   USERS LIST — ACTION BUTTONS
+   ========================================================= */
+
+.electro-users-actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.electro-users-btn-form {
+    display: block;
+    width: 100%;
+}
+
+.electro-users-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0.25rem 0.5rem;
+    border: none;
+    gap: 0.3rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.18s ease,
+        background 0.15s ease;
+}
+
+.electro-users-btn--view,
+.electro-users-btn--edit,
+.electro-users-btn--delete,
+.electro-users-btn--current-session {
+    width: 100%;
+}
+
+.electro-users-btn--view {
+    background: rgba(0, 102, 255, 0.1);
+    border: 1px solid rgba(0, 102, 255, 0.3);
+    color: var(--color-brand-primary);
+}
+
+.electro-users-btn--view:hover {
+    background: var(--color-brand-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+}
+
+.electro-users-btn--edit {
+    background: rgba(201, 188, 10, 0.12);
+    color: #8a7d00;
+    border: 1px solid rgba(201, 188, 10, 0.3);
+}
+
+.electro-users-btn--edit:hover {
+    background: #c9bc0a;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(201, 188, 10, 0.35);
+}
+
+.electro-users-btn--delete {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-error);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.electro-users-btn--delete:hover {
+    background: var(--color-error);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.electro-users-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.electro-users-btn--current-session {
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--color-success);
+    border: 1px solid rgba(22, 163, 74, 0.2);
+    user-select: none;
+    cursor: auto;
+}
+
+.electro-users-btn--current-session.electro-users-btn--current-session--active {
+    cursor: pointer;
+}
+
+.electro-users-btn--current-session.electro-users-btn--current-session--active:hover {
+    background: var(--color-success);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+/* =========================================================
+   USERS LIST — COLUMNAS OPCIONALES
+   ========================================================= */
+.electro-users-table__th--email,
+.electro-users-table__td--email,
+.electro-users-table__th--phone,
+.electro-users-table__td--phone,
+.electro-users-table__th--role,
+.electro-users-table__th--status,
+.electro-users-table__td--status,
+.electro-users-table__th--date,
+.electro-users-table__td--date {
+    /* visibles por defecto en desktop */
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET (≤1023px)
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .electro-users-table__th,
+    .electro-users-table__td {
+        padding: 0.75rem 0.875rem;
+    }
+
+    .electro-users-table__th--email,
+    .electro-users-table__td--email,
+    .electro-users-table__th--date,
+    .electro-users-table__td--date {
+        display: none;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤767px)
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .electro-users-table__th--phone,
+    .electro-users-table__td--phone,
+    .electro-users-table__th--role,
+    .electro-users-table__td--role,
+    .electro-users-table__th--status,
+    .electro-users-table__td--status {
+        display: none;
+    }
+
+    .electro-users-table__avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.75rem;
+    }
+
+    .electro-users-table__user-name {
+        font-size: 0.83rem;
+    }
+
+    .electro-users-table__th,
+    .electro-users-table__td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.82rem;
+    }
+
+    .electro-users-btn {
+        font-size: 0.78rem;
+    }
+
+    .electro-users-btn--current-session {
+        min-width: 130px;
+    }
+}

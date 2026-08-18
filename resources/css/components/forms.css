@@ -1,0 +1,173 @@
+/* =========================
+   FORM
+   ========================= */
+
+.electro-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.electro-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.electro-form-field__label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.electro-input-wrapper {
+    position: relative;
+}
+
+.electro-input-wrapper__icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-text-tertiary);
+    transition: color 0.2s ease;
+    pointer-events: none;
+}
+
+.electro-form-input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 1rem 0 3rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.electro-form-input::placeholder {
+    color: var(--color-text-tertiary);
+}
+
+.electro-form-input:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+    background: var(--color-surface-primary);
+}
+
+.electro-input-wrapper:focus-within .electro-input-wrapper__icon {
+    color: var(--color-brand-primary);
+}
+
+.electro-form-input--invalid {
+    border-color: var(--color-error);
+}
+
+.electro-form-field__error {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-error);
+}
+
+/* =========================
+   FORM OPTIONS
+   ========================= */
+
+.electro-auth-form__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.electro-auth-form__link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-brand-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.electro-auth-form__link:hover {
+    color: var(--color-brand-primary-hover);
+}
+
+/* =========================
+   CUSTOM CHECKBOX
+   ========================= */
+
+.electro-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.electro-checkbox__input {
+    display: none;
+}
+
+.electro-checkbox__box {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border-primary);
+    background: var(--color-surface-primary);
+    position: relative;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.electro-checkbox__box::after {
+    content: "";
+    position: absolute;
+    left: 0.43rem;
+    top: 0.15rem;
+    width: 0.28rem;
+    height: 0.55rem;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+}
+
+.electro-checkbox__input:checked + .electro-checkbox__box {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+}
+
+.electro-checkbox__input:checked + .electro-checkbox__box::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.electro-checkbox__label {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+}
+
+/* =========================
+   RESPONSIVE FORM
+   ========================= */
+
+@media (max-width: 640px) {
+    .electro-auth-form__options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .electro-checkbox__box::after {
+        left: 0.38rem;
+        top: 0.18rem;
+    }
+}

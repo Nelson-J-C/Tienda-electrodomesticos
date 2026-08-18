@@ -1,0 +1,50 @@
+/* =========================
+   BUTTONS
+   ========================= */
+
+.electro-primary-button {
+    width: 100%;
+    height: var(--input-height);
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        #0052cc 100%
+    );
+
+    color: #ffffff;
+    font-size: 0.97rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.electro-primary-button:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 12px 24px rgba(0, 102, 255, 0.25),
+        0 6px 12px rgba(0, 102, 255, 0.18);
+    filter: brightness(1.02);
+}
+
+.electro-primary-button:active {
+    transform: translateY(0);
+}
+
+.electro-primary-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+}
+
+.electro-primary-button__icon {
+    font-size: 1rem;
+}

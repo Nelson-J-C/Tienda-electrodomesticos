@@ -1,0 +1,217 @@
+/* =========================================================
+   SIDEBAR COMPONENT
+   ========================================================= */
+
+.electro-sidebar {
+    width: 280px;
+    background: var(--color-surface-primary);
+    border-right: 1px solid var(--color-border-primary);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.electro-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.electro-sidebar__logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.electro-sidebar__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.electro-sidebar__subtitle {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.electro-sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.electro-sidebar__link,
+.electro-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.electro-sidebar__link {
+    color: var(--color-text-secondary);
+}
+
+.electro-logout-button {
+    background: var(--color-logout-button);
+    border: none;
+    color: var(--color-text-primary);
+    font: inherit;
+}
+
+.electro-sidebar__link:hover,
+.electro-logout-button:hover {
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+/* =========================================================
+   MOBILE HEADER
+   ========================================================= */
+
+.electro-mobile-header {
+    display: none;
+    height: 64px;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--color-border-primary);
+    background: var(--color-surface-primary);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.electro-mobile-header__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.electro-sidebar-toggle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-primary);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.electro-sidebar-toggle:hover {
+    background: var(--color-surface-secondary);
+}
+
+.electro-sidebar-toggle i {
+    font-size: 1.5rem;
+}
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.electro-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    z-index: 950;
+}
+
+.electro-sidebar-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================================
+   DESKTOP (1024px+)
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .electro-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   TABLET (768px - 1023px)
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .electro-mobile-header {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .electro-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+        box-shadow: 0 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .electro-sidebar.is-open {
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   MOBILE (< 768px)
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .electro-sidebar {
+        width: 100%;
+        max-width: 320px;
+        padding: 1.25rem;
+    }
+
+    .electro-sidebar__brand {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .electro-sidebar__link,
+    .electro-logout-button {
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .electro-sidebar__link i,
+    .electro-logout-button i {
+        font-size: 1.1rem;
+    }
+}

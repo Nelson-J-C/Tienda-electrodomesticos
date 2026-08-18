@@ -1,0 +1,366 @@
+/* =========================================================
+   PROFILE EDIT — FORM LAYOUT
+   Prefijo: electro-pedit-  (no colisiona con otros archivos)
+   ========================================================= */
+
+.electro-pedit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    animation: electro-pedit-fade-in 0.35s ease both;
+}
+
+/* ── Fila de dos columnas ── */
+.electro-pedit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+/* =========================================================
+   PROFILE EDIT — FIELD
+   ========================================================= */
+
+.electro-pedit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.electro-pedit-field--full {
+    grid-column: 1 / -1;
+}
+
+/* ── Label ── */
+.electro-pedit-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+}
+
+.electro-pedit-label__optional {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: var(--color-text-tertiary);
+    opacity: 0.75;
+}
+
+/* =========================================================
+   PROFILE EDIT — INPUT WRAPPER
+   ========================================================= */
+
+.electro-pedit-input-wrap {
+    position: relative;
+}
+
+/* Icono izquierdo */
+.electro-pedit-input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-text-tertiary);
+    pointer-events: none;
+    transition: color 0.2s ease;
+    z-index: 1;
+}
+
+/* Input */
+.electro-pedit-input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 3.25rem 0 3rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-family: var(--font-family-primary);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* Si no hay botón de ojo: sin padding derecho extra */
+.electro-pedit-input-wrap:not(:has(.electro-pedit-toggle-pw))
+    .electro-pedit-input {
+    padding-right: 1rem;
+}
+
+.electro-pedit-input::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 0.7;
+}
+
+.electro-pedit-input:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+    background: var(--color-surface-primary);
+}
+
+.electro-pedit-input-wrap:focus-within .electro-pedit-input-icon {
+    color: var(--color-brand-primary);
+}
+
+/* Estado inválido */
+.electro-pedit-input--invalid {
+    border-color: var(--color-error);
+    background: var(--color-error-background);
+}
+
+.electro-pedit-input--invalid:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* =========================================================
+   PROFILE EDIT — PASSWORD TOGGLE
+   ========================================================= */
+
+.electro-pedit-toggle-pw {
+    position: absolute;
+    right: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-text-tertiary);
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    z-index: 1;
+}
+
+.electro-pedit-toggle-pw:hover {
+    color: var(--color-brand-primary);
+}
+
+/* =========================================================
+   PROFILE EDIT — ERROR MESSAGE
+   ========================================================= */
+
+.electro-pedit-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-error);
+    animation: electro-pedit-fade-in 0.2s ease;
+}
+
+/* =========================================================
+   PROFILE EDIT — SECTION DIVIDER
+   ========================================================= */
+
+.electro-pedit-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-background-tertiary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.electro-pedit-divider__label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.electro-pedit-divider__label i {
+    color: var(--color-brand-primary);
+    font-size: 0.9rem;
+}
+
+.electro-pedit-divider__hint {
+    font-size: 0.78rem;
+    color: var(--color-text-tertiary);
+}
+
+/* =========================================================
+   PROFILE EDIT — ALERT SUCCESS
+   (extiende el componente .electro-alert ya existente)
+   ========================================================= */
+
+.electro-alert--success {
+    background: rgba(22, 163, 74, 0.08);
+    border-color: rgba(22, 163, 74, 0.2);
+}
+
+.electro-alert__icon--success {
+    color: var(--color-success);
+}
+
+/* =========================================================
+   PROFILE EDIT — ACTIONS BAR
+   ========================================================= */
+
+.electro-pedit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.875rem;
+    padding-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ── Botón cancelar (header + acciones) ── */
+.electro-pedit-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.electro-pedit-cancel-btn:hover {
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-primary);
+    background: var(--color-surface-secondary);
+}
+
+/* Variante grande para la barra de acciones */
+.electro-pedit-cancel-btn--lg {
+    height: var(--input-height);
+    padding: 0 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ── Botón guardar ── */
+.electro-pedit-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--input-height);
+    padding: 0 2rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        #0052cc 100%
+    );
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.electro-pedit-submit-btn__icon {
+    font-size: 1rem;
+}
+
+.electro-pedit-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 12px 24px rgba(0, 102, 255, 0.25),
+        0 6px 12px rgba(0, 102, 255, 0.18);
+    filter: brightness(1.04);
+}
+
+.electro-pedit-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.electro-pedit-submit-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+@keyframes electro-pedit-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET (≤ 1023px)
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .electro-pedit-row {
+        gap: 1rem;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤ 767px)
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .electro-pedit-row {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
+
+    .electro-pedit-field--full {
+        grid-column: 1;
+    }
+
+    .electro-pedit-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .electro-pedit-cancel-btn--lg,
+    .electro-pedit-submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .electro-pedit-divider {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}

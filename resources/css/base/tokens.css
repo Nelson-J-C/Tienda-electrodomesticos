@@ -1,0 +1,89 @@
+:root {
+    /* ----- Brand ----- */
+
+    --color-brand-primary: #0066ff;
+    --color-brand-primary-hover: #0052cc;
+    --color-brand-secondary: #00b8d9;
+    --color-brand-tertiary: #c9bc0a;
+
+    /* ----- Light Theme ----- */
+
+    --color-background-primary: #f4f7fb;
+    --color-background-secondary: #ffffff;
+    --color-background-tertiary: #eef3f9;
+
+    --color-surface-primary: #ffffff;
+    --color-surface-secondary: #f8fafc;
+
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-tertiary: #64748b;
+    --color-text-cuaternary: #d6d6d6;
+
+    --color-border-primary: #dbe4ee;
+    --color-border-focus: rgba(0, 102, 255, 0.18);
+
+    --color-success: #16a34a;
+    --color-error: #dc2626;
+    --color-logout-button: #ff1818;
+    --color-error-background: #fef2f2;
+
+    /* ----- Shadows ----- */
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+    --shadow-md:
+        0 4px 6px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+
+    --shadow-lg:
+        0 12px 24px rgba(15, 23, 42, 0.1), 0 6px 12px rgba(15, 23, 42, 0.06);
+
+    --shadow-xl:
+        0 24px 48px rgba(15, 23, 42, 0.16), 0 12px 24px rgba(15, 23, 42, 0.1);
+
+    /* ----- Radius ----- */
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.5rem;
+
+    /* ----- Typography ----- */
+
+    --font-family-primary: "Inter", sans-serif;
+
+    /* ----- Layout ----- */
+
+    --auth-card-width: 440px;
+    --input-height: 56px;
+}
+
+/* =========================
+   DARK THEME
+   ========================= */
+
+[data-theme="dark"] {
+    --color-background-primary: #0a0f1c;
+    --color-background-secondary: #111827;
+    --color-background-tertiary: #172033;
+
+    --color-surface-primary: #111827;
+    --color-surface-secondary: #1b2638;
+
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-tertiary: #94a3b8;
+
+    --color-border-primary: #243247;
+    --color-border-focus: rgba(0, 184, 217, 0.25);
+
+    --color-error-background: rgba(220, 38, 38, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.45), 0 6px 12px rgba(0, 0, 0, 0.3);
+
+    --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6), 0 12px 24px rgba(0, 0, 0, 0.4);
+}

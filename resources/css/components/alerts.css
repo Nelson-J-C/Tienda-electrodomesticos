@@ -1,0 +1,39 @@
+/* =========================
+   ALERTS
+   ========================= */
+
+.electro-alert {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+}
+
+.electro-alert--error {
+    background: var(--color-error-background);
+    border-color: rgba(220, 38, 38, 0.18);
+}
+
+.electro-alert__icon {
+    font-size: 1.25rem;
+    color: var(--color-error);
+    flex-shrink: 0;
+}
+
+.electro-alert__title {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.electro-alert__list {
+    /* padding-left: 1rem; */
+    color: var(--color-text-secondary);
+}
+
+.electro-alert__list li + li {
+    margin-top: 0.25rem;
+}
