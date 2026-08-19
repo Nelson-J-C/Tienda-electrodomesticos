@@ -16,7 +16,7 @@
             <span class="electro-users-header__count">{{ $users->count() }}</span>
         </div>
         <div class="electro-users-header__right">
-            <a href="#" class="electro-users-btn electro-users-btn--add" title="Crear usuario">
+            <a href="{{ route(session('viewRoute') . '.user.create') }}" class="electro-users-btn electro-users-btn--add" title="Crear usuario">
                 <i class="bi bi-plus-circle-fill"></i> Crear Usuario
             </a>
         </div>

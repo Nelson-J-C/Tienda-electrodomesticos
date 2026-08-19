@@ -27,5 +27,6 @@
 @import "./components/profile-edit.css";
 
 @import "./components/users-list.css";
+@import "./components/users/create.css";
 
 @import "./layouts/app-layout.css";

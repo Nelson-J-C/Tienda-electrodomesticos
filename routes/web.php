@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
         // Routes Users
         Route::get('/users', [SystemController::class, 'users'])->name('users');
         Route::post('/users/filter', [SystemController::class, 'usersFilter'])->name('users.filter');
+        Route::get('/users/create', [SystemController::class, 'userCreate'])->name('user.create');
+        Route::post('/users/create', [SystemController::class, 'userStore'])->name('user.store');
         Route::get('/users/view/{idEncrypted}', [SystemController::class, 'userView'])->name('user.view');
         Route::delete('/user/destroy/{user}', [SystemController::class, 'userDestroy'])->name('user.destroy');
     });
@@ -58,6 +60,8 @@ Route::middleware('auth')->group(function () {
         // Routes Users
         Route::get('/users', [AdminController::class, 'users'])->name('users');
         Route::post('/users/filter', [AdminController::class, 'usersFilter'])->name('users.filter');
+        Route::get('/users/create', [AdminController::class, 'userCreate'])->name('user.create');
+        Route::post('/users/create', [AdminController::class, 'userStore'])->name('user.store');
         Route::get('/users/view/{idEncrypted}', [AdminController::class, 'userView'])->name('user.view');
         Route::delete('/user/destroy/{user}', [AdminController::class, 'userDestroy'])->name('user.destroy');
     });

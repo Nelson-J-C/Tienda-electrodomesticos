@@ -53,7 +53,7 @@
 
     </div>
 
-    @vite(['resources/js/app.js', 'resources/js/theme.js', 'resources/js/components/app-sidebar.js', 'resources/js/components/password-show-hidden.js'])
+    @vite(['resources/js/app.js', 'resources/js/theme.js', 'resources/js/components/app-sidebar.js', 'resources/js/components/password-show-hidden.js', 'resources/js/components/user-create-password-toggle.js'])
 
 </body>
 

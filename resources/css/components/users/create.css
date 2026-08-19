@@ -1,0 +1,678 @@
+/* =========================================================
+   USER CREATE — LAYOUT
+   Prefijo: electro-ucreate-  (no colisiona con otros archivos)
+   ========================================================= */
+
+.electro-ucreate-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    animation: electro-ucreate-fade-in 0.4s ease both;
+}
+
+/* =========================================================
+   USER CREATE — SIDE PANEL (columna izquierda)
+   ========================================================= */
+
+.electro-ucreate-side-panel {
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    position: sticky;
+    top: 1.5rem;
+}
+
+.electro-ucreate-side-panel__header {
+    padding: 2rem 1.5rem 1.75rem;
+    background: linear-gradient(135deg, #0f172a 0%, #0b2a4a 55%, #0a4b7a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.electro-ucreate-side-panel__header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 100%
+    );
+    pointer-events: none;
+}
+
+.electro-ucreate-side-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        var(--color-brand-secondary) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #ffffff;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.electro-ucreate-side-panel__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.electro-ucreate-side-panel__subtitle {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+}
+
+.electro-ucreate-side-panel__body {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Info Block ── */
+.electro-ucreate-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.electro-ucreate-info-block__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+}
+
+.electro-ucreate-info-block__item i {
+    color: var(--color-brand-primary);
+    font-size: 0.9rem;
+    margin-top: 0.05rem;
+    flex-shrink: 0;
+}
+
+.electro-ucreate-info-block__item strong {
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+/* ── Roles Preview ── */
+.electro-ucreate-roles-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.electro-ucreate-roles-preview__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+}
+
+.electro-ucreate-roles-preview__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.electro-ucreate-role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.electro-ucreate-role-chip--system {
+    background: rgba(0, 102, 255, 0.1);
+    color: var(--color-brand-primary);
+    border: 1px solid rgba(0, 102, 255, 0.2);
+}
+
+.electro-ucreate-role-chip--admin {
+    background: rgba(0, 184, 217, 0.1);
+    color: var(--color-brand-secondary);
+    border: 1px solid rgba(0, 184, 217, 0.2);
+}
+
+.electro-ucreate-role-chip--seller {
+    background: rgba(156, 10, 201, 0.1);
+    color: #c489db;
+    border: 1px solid rgba(156, 10, 201, 0.25);
+}
+
+/* =========================================================
+   USER CREATE — FORM CARD (columna derecha)
+   ========================================================= */
+
+.electro-ucreate-form-card {
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: electro-ucreate-fade-in 0.4s ease 0.05s both;
+}
+
+.electro-ucreate-form-card__header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--color-border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.electro-ucreate-form-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.electro-ucreate-form-card__title i {
+    color: var(--color-brand-primary);
+    font-size: 1.1rem;
+}
+
+.electro-ucreate-form-card__body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* =========================================================
+   USER CREATE — FORM LAYOUT
+   ========================================================= */
+
+.electro-ucreate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Fila de dos columnas ── */
+.electro-ucreate-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+/* =========================================================
+   USER CREATE — SECTION DIVIDER
+   ========================================================= */
+
+.electro-ucreate-section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: var(--color-background-tertiary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+.electro-ucreate-section-divider__label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.electro-ucreate-section-divider__label i {
+    color: var(--color-brand-primary);
+    font-size: 0.88rem;
+}
+
+.electro-ucreate-section-divider__hint {
+    font-size: 0.76rem;
+    color: var(--color-text-tertiary);
+}
+
+/* =========================================================
+   USER CREATE — FIELD
+   ========================================================= */
+
+.electro-ucreate-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.electro-ucreate-field--full {
+    /* Ocupa ambas columnas cuando está dentro de una grid */
+    grid-column: 1 / -1;
+}
+
+/* ── Label ── */
+.electro-ucreate-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+}
+
+.electro-ucreate-label__required {
+    color: var(--color-error);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.electro-ucreate-label__optional {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: var(--color-text-tertiary);
+    opacity: 0.75;
+}
+
+/* =========================================================
+   USER CREATE — INPUT WRAPPER
+   ========================================================= */
+
+.electro-ucreate-input-wrap {
+    position: relative;
+}
+
+/* Icono izquierdo */
+.electro-ucreate-input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-text-tertiary);
+    pointer-events: none;
+    transition: color 0.2s ease;
+    z-index: 1;
+}
+
+/* Input base */
+.electro-ucreate-input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 3.25rem 0 3rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-family: var(--font-family-primary);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* Si no hay botón de ojo: sin padding derecho extra */
+.electro-ucreate-input-wrap:not(:has(.electro-ucreate-toggle-pw))
+    .electro-ucreate-input {
+    padding-right: 1rem;
+}
+
+.electro-ucreate-input::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 0.7;
+}
+
+.electro-ucreate-input:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+    background: var(--color-surface-primary);
+}
+
+.electro-ucreate-input-wrap:focus-within .electro-ucreate-input-icon {
+    color: var(--color-brand-primary);
+}
+
+/* Estado inválido */
+.electro-ucreate-input--invalid {
+    border-color: var(--color-error);
+    background: var(--color-error-background);
+}
+
+.electro-ucreate-input--invalid:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* ── Select ── */
+.electro-ucreate-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 3.25rem;
+}
+
+.electro-ucreate-input-wrap--select .electro-ucreate-select-arrow {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--color-text-tertiary);
+    pointer-events: none;
+    z-index: 1;
+    transition: color 0.2s ease;
+}
+
+.electro-ucreate-input-wrap--select:focus-within .electro-ucreate-select-arrow {
+    color: var(--color-brand-primary);
+}
+
+/* ── Input monto ($) ── */
+.electro-ucreate-input-wrap--amount {
+    display: flex;
+    align-items: stretch;
+}
+
+.electro-ucreate-currency-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    background: var(--color-background-tertiary);
+    border: 1px solid var(--color-border-primary);
+    border-right: none;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    user-select: none;
+    white-space: nowrap;
+    transition: border-color 0.2s ease;
+}
+
+.electro-ucreate-input--amount {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.electro-ucreate-input-wrap--amount:focus-within
+    .electro-ucreate-currency-badge {
+    border-color: var(--color-brand-primary);
+}
+
+/* Quitar flechas nativas en number input */
+.electro-ucreate-input--amount::-webkit-outer-spin-button,
+.electro-ucreate-input--amount::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.electro-ucreate-input--amount[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* =========================================================
+   USER CREATE — PASSWORD TOGGLE
+   ========================================================= */
+
+.electro-ucreate-toggle-pw {
+    position: absolute;
+    right: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-text-tertiary);
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    z-index: 1;
+}
+
+.electro-ucreate-toggle-pw:hover {
+    color: var(--color-brand-primary);
+}
+
+/* =========================================================
+   USER CREATE — ERROR MESSAGE
+   ========================================================= */
+
+.electro-ucreate-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-error);
+    animation: electro-ucreate-fade-in 0.2s ease;
+}
+
+/* =========================================================
+   USER CREATE — CANCEL BUTTON (header)
+   ========================================================= */
+
+.electro-ucreate-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.electro-ucreate-cancel-btn:hover {
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-primary);
+    background: var(--color-surface-secondary);
+}
+
+/* Variante grande para barra de acciones */
+.electro-ucreate-cancel-btn--lg {
+    height: var(--input-height);
+    padding: 0 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   USER CREATE — ACTIONS BAR
+   ========================================================= */
+
+.electro-ucreate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.875rem;
+    padding-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ── Botón Crear ── */
+.electro-ucreate-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--input-height);
+    padding: 0 2rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-primary) 0%,
+        #0052cc 100%
+    );
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.electro-ucreate-submit-btn__icon {
+    font-size: 1rem;
+}
+
+.electro-ucreate-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 12px 24px rgba(0, 102, 255, 0.25),
+        0 6px 12px rgba(0, 102, 255, 0.18);
+    filter: brightness(1.04);
+}
+
+.electro-ucreate-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.electro-ucreate-submit-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-border-focus);
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+@keyframes electro-ucreate-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET (≤ 1023px)
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .electro-ucreate-layout {
+        grid-template-columns: 240px 1fr;
+        gap: 1.25rem;
+    }
+
+    .electro-ucreate-row {
+        gap: 1rem;
+    }
+
+    .electro-ucreate-form-card__body {
+        padding: 1.25rem;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤ 767px)
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .electro-ucreate-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .electro-ucreate-side-panel {
+        position: static;
+    }
+
+    .electro-ucreate-row {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
+
+    .electro-ucreate-field--full {
+        grid-column: 1;
+    }
+
+    .electro-ucreate-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .electro-ucreate-cancel-btn--lg,
+    .electro-ucreate-submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .electro-ucreate-section-divider {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .electro-ucreate-form-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .electro-ucreate-cancel-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

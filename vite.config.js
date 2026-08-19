@@ -16,6 +16,7 @@ export default defineConfig({
                 "resources/js/theme.js",
                 "resources/js/components/app-sidebar.js",
                 "resources/js/components/password-show-hidden.js",
+                "resources/js/components/user-create-password-toggle.js",
             ],
             refresh: true,
             fonts: [
